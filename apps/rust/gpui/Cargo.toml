@@ -2,14 +2,16 @@
 name = "gpui_todo_app"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.93.0"
 
 [lib]
 name = "gpui_todo_app_lib"
 path = "src/lib.rs"
 
 [dependencies]
-gpui = { version = "0.2" }
-todo_commonlib = {workspace = true}
+gpui = { version = "0.3.0", default-features = false, features = [] }
+gpui_platform = {version = "0.3.0", default-features = false }
+todo_commonlib = { workspace = true }
 aurora_fonts = { workspace = true }
 aurora_iconify = { workspace = true }
 
