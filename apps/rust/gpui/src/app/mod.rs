@@ -1,23 +1,18 @@
 pub mod titlebar;
 
-use gpui::{div, Context, IntoElement, ParentElement, Render, SharedString, Styled, Window, rgb};
+use crate::theme::color::Surface;
+use gpui::{div, Context, IntoElement, ParentElement, Render, Styled, Window};
 
-pub struct App {
-    pub text: SharedString,
-}
+#[derive(Default)]
+pub struct App;
 
 impl Render for App {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         div()
+            .font_family("Roboto")
+            .bg(Surface::APPLICATION)
             .flex()
             .flex_col()
-            .gap_3()
-            .bg(rgb(0xe3e3ea))
-            .justify_center()
-            .items_center()
-            .shadow_lg()
-            .text_2xl()
-            .size_full()
-            .child(format!("Hello, {}!", self.text))
+            .child(titlebar::Titlebar)
     }
 }
